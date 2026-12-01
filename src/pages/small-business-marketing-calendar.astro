@@ -1,0 +1,119 @@
+---
+import Base from '../layouts/Base.astro';
+import Mast from '../components/Mast.astro';
+import Migas from '../components/Migas.astro';
+import Sigue from '../components/Sigue.astro';
+import Transicion from '../components/Transicion.astro';
+import { page, breadcrumbLd, faqLd } from '../data/site';
+import { MONTHS, TYPES } from '../data/month';
+const path = '/small-business-marketing-calendar/';
+const p = page(path);
+const crumbs = [{ name: 'Home', path: '/' }, { name: p.crumb, path }];
+const faq = [
+  { q: 'Why only three jobs a week?', a: 'Because a small business owner already works a full week. Three jobs, one per lane, is a load you can finish. A calendar you finish beats a perfect one you abandon in week two.' },
+  { q: 'Can I change the jobs?', a: 'Yes. Use the page as a starting point, cross out what does not fit and write your own job in its place. Keep one job per lane per week so nothing falls behind.' },
+  { q: 'Why does week IV run longer than a week?', a: 'The page splits every month into days 1 to 7, 8 to 14, 15 to 21 and 22 to the last day. Week IV takes the leftover days, so it runs 7 to 10 days depending on the month.' },
+  { q: 'Does the tool save my data?', a: 'No. The page is built in your browser from the month, year and trade you choose. Nothing is sent or stored.' },
+];
+---
+<Base path={path} ld={[breadcrumbLd(crumbs), faqLd(faq)]}>
+  <Mast no={p.no} sec={p.sec} />
+  <Migas items={crumbs} />
+  <h1>{p.h1}</h1>
+  <p class="lede">Choose the month and your trade. You get four weeks with one marketing, one bookkeeping and one operations job each, with the dates written in. Print it and pin it by the register.</p>
+
+  <form class="tool" id="mp-form" aria-label="Month page maker">
+    <fieldset>
+      <div><label for="mp-m">Month</label>
+        <select id="mp-m">{MONTHS.map((m, i) => <option value={i} selected={i === 11}>{m}</option>)}</select></div>
+      <div><label for="mp-y">Year</label>
+        <input id="mp-y" type="number" inputmode="numeric" min="2024" max="2040" value="2026" /></div>
+      <div class="full"><label for="mp-t">Your trade</label>
+        <select id="mp-t">{Object.entries(TYPES).map(([k, v]) => <option value={k}>{v}</option>)}</select></div>
+    </fieldset>
+    <div class="acts"><button class="btn" type="submit">Make my month page →</button></div>
+  </form>
+
+  <div id="mp-out" aria-live="polite"></div>
+  <div class="out-acts" id="mp-acts" hidden>
+    <button class="btn sec" type="button" id="mp-copy">Copy as text</button>
+    <button class="btn sec" type="button" id="mp-print">Print this page</button>
+  </div>
+
+  <Transicion campaign="small-business-marketing-calendar" titulo="Week IV is the Keep week: make it count" id="mp-trans" oculto>
+    <p slot="dato" class="facts" id="mp-dato"></p>
+  </Transicion>
+
+  <h2>How the month page works</h2>
+  <p>Every month is cut into four weeks by the calendar, not by weekdays: days 1 to 7, 8 to 14, 15 to 21, and 22 to the end of the month. That keeps the page simple to read at a glance and means "week II" always means the same days, whatever day the month starts on. Week IV is the long one. It runs anywhere from 7 days in a February of 28 days to 10 days in a month of 31.</p>
+  <p>Each week has three lanes:</p>
+  <ul>
+    <li><strong>Mkt (marketing):</strong> one thing that brings people in or reminds them you exist. In week IV this lane becomes <strong>Keep</strong>, a job aimed at the customers you already have.</li>
+    <li><strong>Books (bookkeeping):</strong> one thing that keeps the money side honest: reconcile, file, collect, set aside.</li>
+    <li><strong>Ops (operations):</strong> one thing that keeps the shop, kitchen, chair or van running: stock, cleaning, tools, schedule.</li>
+  </ul>
+  <p>The jobs change with your trade and the month. A food business gets a fridge-temperature check where a shop gets a price-label check. The last month of each quarter (March, June, September and December) turns the week IV bookkeeping job into a quarter close, and January asks you to gather year-end forms for whoever prepares your taxes.</p>
+
+  <h2>Why a marketing calendar needs the books and the stockroom on it</h2>
+  <p>Most marketing calendars for small business list only posts and promotions. The trouble is that marketing fails for operational reasons all the time. You post a best seller and it is out of stock. You announce holiday hours and forget to schedule anyone. You run an offer without checking what it costs you. Putting the three lanes on one page means the job that brings people in sits right next to the jobs that make sure you can serve them.</p>
+  <p>It also stops one lane from eating the others. An owner who loves marketing tends to skip the reconciling; an owner who loves numbers tends to skip the posting. One job per lane per week is a gentle rule that keeps all three moving.</p>
+
+  <h2>Filling in each lane</h2>
+  <h3>Marketing: small, repeatable, local</h3>
+  <p>Week I carries the seasonal job: hours, windows, the big dates of the month. Week II is always the same: ask five regulars for a review. Five is a number you can actually ask in a week without feeling pushy. Week III shows off one thing you do well. Week IV turns to the people who already buy from you, because they are the cheapest customers to keep and the most likely to bring a friend. Our <a href="/customer-retention-strategies/">customer retention strategies</a> page has nine ways to do that week IV job well.</p>
+  <h3>Bookkeeping: the same rhythm every month</h3>
+  <p>The books lane follows a steady order: match last month's statements in week I, file receipts in week II, collect and pay in week III, and step back to look at the month in week IV. If any of these is new to you, the <a href="/bookkeeping-for-small-business/">bookkeeping for small business</a> page walks through each one.</p>
+  <h3>Operations: the jobs that only get noticed when they're skipped</h3>
+  <p>Stock in week I so you are not caught short; a check of prices, tools or equipment in week II; cleaning and repairs or bookings in week III; and next month's schedule in week IV, so nobody learns their shifts the night before. The full list, from daily to yearly, lives in the <a href="/small-business-operations-checklist/">small business operations checklist</a>.</p>
+
+  <h2>Make the page yours</h2>
+  <p>The generated page is a starting point, not a rulebook. A few ways owners usually adapt it:</p>
+  <ul>
+    <li><strong>Move the lanes to your slow days.</strong> If Monday is busy and Tuesday is dead, do all three jobs on Tuesday.</li>
+    <li><strong>Swap a job, don't add one.</strong> If a job does not fit your business, cross it out and write a better one in the same lane. Adding a fourth job is how calendars get abandoned.</li>
+    <li><strong>Tick and keep.</strong> File each finished page in a folder. At the end of the year you have twelve pages that show what you actually did, which is useful when you plan the next one.</li>
+    <li><strong>Share it.</strong> If you have staff, pin the page where they can see it and give the ops lane to whoever runs the floor.</li>
+  </ul>
+
+  <h2>A note on dates and holidays</h2>
+  <p>The page does not print holiday dates, sale dates or tax deadlines, because those change by state, by year and by trade. When a job mentions holiday hours or setting aside tax money, check the dates that apply to you: your own calendar for local events, and your accountant or your state's tax agency for anything with a deadline.</p>
+
+  <h2>Questions</h2>
+  <dl class="faq">{faq.map((f) => <><dt>{f.q}</dt><dd>{f.a}</dd></>)}</dl>
+
+  <Sigue path={path} />
+</Base>
+
+<script>
+  import { buildMonth } from '../data/month';
+  const $ = (id: string) => document.getElementById(id)!;
+  const form = $('mp-form') as HTMLFormElement;
+  let text = '';
+  function esc(s: string) { return s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!)); }
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const m = +($('mp-m') as HTMLSelectElement).value;
+    let y = parseInt(($('mp-y') as HTMLInputElement).value, 10);
+    if (!(y >= 1900 && y <= 2200)) { y = new Date().getFullYear(); ($('mp-y') as HTMLInputElement).value = String(y); }
+    const t = ($('mp-t') as HTMLSelectElement).value;
+    const r = buildMonth(m, y, t);
+    const mon = r.month.slice(0, 3);
+    let h = `<p class="mast"><span>Vol. 1</span><span>No. ${r.no}</span><span>${r.month} ${r.year}</span></p><div class="cal" id="mp-cal"><div class="cal-h"><span>No. ${r.no}</span><b>${r.month} ${r.year}</b><span>${r.jobs} jobs</span></div>`;
+    text = `Vol. 1 · No. ${r.no} · ${r.month} ${r.year}\n`;
+    for (const w of r.weeks) {
+      h += `<div class="wk"><b>${w.n}<small>${mon}<br>${w.from}–${w.to}</small></b><ul>${w.jobs.map((j) => `<li><i>${j.lane}</i>${esc(j.text)}</li>`).join('')}</ul></div>`;
+      text += `\nWeek ${w.n} · ${mon} ${w.from}–${w.to} (${w.days} days)\n` + w.jobs.map((j) => `- ${j.lane}: ${j.text}`).join('\n') + '\n';
+    }
+    h += `</div><p class="facts" id="mp-facts">${r.month} ${r.year} has <b>${r.dim} days</b>. Week IV runs <b>${r.weeks[3].days} days</b> (${mon} 22–${r.dim}). <b>${r.jobs} jobs</b> in all: 4 marketing, 4 bookkeeping, 4 operations.${r.quarter ? ' Last month of the quarter: week IV closes the quarter.' : ''}</p>`;
+    $('mp-out').innerHTML = h;
+    $('mp-acts').hidden = false;
+    $('mp-dato').innerHTML = `Your week IV runs ${mon} 22–${r.dim}. Its Keep job is "Thank your regulars in person and write down who they are." A paper list works for a while, but a loyalty card that lives on their phone keeps that list for you.`;
+    $('mp-trans').hidden = false;
+    $('mp-out').scrollIntoView({ block: 'start' });
+  });
+  $('mp-copy').addEventListener('click', async () => {
+    const b = $('mp-copy');
+    try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; } catch { b.textContent = 'Select and copy the page'; }
+  });
+  $('mp-print').addEventListener('click', () => window.print());
+</script>

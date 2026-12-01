@@ -1,0 +1,107 @@
+---
+import Base from '../layouts/Base.astro';
+import Mast from '../components/Mast.astro';
+import Migas from '../components/Migas.astro';
+import Sigue from '../components/Sigue.astro';
+import { page, breadcrumbLd, faqLd } from '../data/site';
+const path = '/small-business-operations-checklist/';
+const p = page(path);
+const crumbs = [{ name: 'Home', path: '/' }, { name: p.crumb, path }];
+const lists = [
+  { h: 'Every day', id: 'daily', why: 'The jobs that decide whether today goes well. Most take minutes; skipping them costs hours later.', items: [
+    'Open on time: lights, heat or air, music, sign, door unlocked at the posted hour.',
+    'Count the starting cash in the register and write it down.',
+    'Walk the floor as a customer would: entrance, shelves or seats, restroom, checkout.',
+    'Check that what you promote today is actually in stock.',
+    'Read and answer messages, calls and booking requests from overnight.',
+    'Note anything that broke, ran out or went wrong, on one shared list.',
+    'Close: count the register against the sales report, store the cash, lock up and set the alarm.',
+  ]},
+  { h: 'Every week', id: 'weekly', why: 'The rhythm of the business. Pick a fixed day for these, ideally your slowest.', items: [
+    'Enter the week\'s sales and expenses in your books, with receipts.',
+    'Count your fastest-moving stock and place orders.',
+    'Post the staff schedule for next week, at least a few days ahead.',
+    'Clean the places that daily cleaning skips: behind the counter, the stockroom, the top shelves.',
+    'Look at the shared list of problems and fix or assign each one.',
+    'Do one marketing job: a post, a review request, a window change.',
+    'Check online listings show the right hours, address and phone.',
+  ]},
+  { h: 'Every month', id: 'monthly', why: 'The jobs that keep small problems from becoming expensive ones.', items: [
+    'Reconcile bank and card statements with your books.',
+    'Read the profit and loss and compare it with last month.',
+    'Do a fuller stock count and note slow sellers.',
+    'Test smoke alarms, check fire extinguishers are in place and exits are clear.',
+    'Service equipment on its maintenance schedule.',
+    'Review subscriptions and recurring charges; cancel what you no longer use.',
+    'Thank your regulars and note who you have not seen in a while.',
+  ]},
+  { h: 'Every quarter', id: 'quarterly', why: 'A step back every three months.', items: [
+    'Close the quarter in your books and check tax set-asides with your accountant.',
+    'Review prices against what your costs now are.',
+    'Meet each staff member for a short one-to-one.',
+    'Deep-clean or service what the monthly list does not reach.',
+    'Look at the next quarter: seasons, local events, staff holidays.',
+  ]},
+  { h: 'Once a year', id: 'yearly', why: 'The administrative jobs that carry deadlines. Put the dates on your calendar now.', items: [
+    'Renew business licenses and permits; check the dates with your city, county and state.',
+    'Review your insurance coverage with your agent.',
+    'Gather year-end records for whoever prepares your taxes.',
+    'Review your lease, suppliers and service contracts before they renew.',
+    'Do a full stock count.',
+    'Update your emergency plan and contact list.',
+    'Write down what worked this year and what you will change.',
+  ]},
+];
+const faq = [
+  { q: 'How do I make my staff actually use the checklist?', a: 'Keep it short, print it, put it where the work happens and give each list an owner. A checklist with a name next to it gets done; a checklist that belongs to everyone does not.' },
+  { q: 'Should the checklist be on paper or on an app?', a: 'Use whatever your team will look at. Paper on a clipboard by the register works for many small businesses. If you already use software for scheduling or tasks, put the lists there.' },
+  { q: 'What is missing from this checklist for my trade?', a: 'The rules that apply only to your trade and your area, such as food safety, health, or licensing rules. Ask your local health department, licensing board or trade association which checks are required, and add them.' },
+];
+---
+<Base path={path} ld={[breadcrumbLd(crumbs), faqLd(faq)]}>
+  <Mast no={p.no} sec={p.sec} />
+  <Migas items={crumbs} />
+  <h1>{p.h1}</h1>
+  <p class="lede">An almanac sorts the year by what to do when. This small business operations checklist does the same: what to do every day, every week, every month, every quarter and once a year to keep the doors open and the shelves right.</p>
+
+  <h2>Why an operations checklist works</h2>
+  <p>Operations are the jobs nobody notices until they are skipped. The register is short at closing. The best seller ran out on a Saturday. The fire extinguisher was hidden behind boxes. None of these is hard; they are simply easy to forget when you are busy serving customers. A checklist moves them from memory to paper, which means you, or anyone on your team, can do them the same way every time.</p>
+  <p>The lists below are general on purpose. They fit a shop, a café, a salon or a trades business with small changes. Read them, cross out what does not apply, and add the checks your trade and your area require.</p>
+
+  {lists.map((l) => (
+    <section aria-labelledby={l.id}>
+      <h2 id={l.id}>{l.h}</h2>
+      <p>{l.why}</p>
+      <ul class="check">{l.items.map((i) => <li>{i}</li>)}</ul>
+    </section>
+  ))}
+
+  <h2>How to put the checklist to work</h2>
+  <h3>Give each list an owner</h3>
+  <p>The daily list belongs to whoever opens and closes. The weekly list can be split: books to the owner, stock and cleaning to a trusted employee. Monthly and yearly lists usually stay with the owner. Write the name at the top of each printed list.</p>
+  <h3>Print it and keep it where the work happens</h3>
+  <p>A daily checklist on a clipboard by the register gets used. The same list in a folder on a computer does not. Print a fresh copy each week, tick items as they are done and keep old copies for a month or two. They show patterns: the job that is always skipped, the day that always goes wrong.</p>
+  <h3>Spread the load across the month</h3>
+  <p>Doing every monthly job on the first of the month is how checklists get abandoned. The <a href="/small-business-marketing-calendar/">month page</a> puts one operations job in each week, next to one marketing and one bookkeeping job, so the work arrives a little at a time.</p>
+  <h3>Review the list every quarter</h3>
+  <p>Businesses change. A new product, a new hire or a new piece of equipment adds jobs; a dropped service removes them. Once a quarter, read every list and ask: is this still needed, is anything missing, is the owner still right?</p>
+
+  <h2>The checks that need outside answers</h2>
+  <p>Some operations depend on rules that differ by trade, city and state: food safety, health inspections, licensing, signage, accessibility, workplace safety. This checklist cannot tell you what those rules are where you are. Here is where to ask:</p>
+  <ul>
+    <li><strong>Licenses and permits:</strong> your city or county clerk, and your state's business licensing office.</li>
+    <li><strong>Food and health rules:</strong> your local health department.</li>
+    <li><strong>Workplace safety:</strong> the federal and state agencies that publish small business guides on workplace safety.</li>
+    <li><strong>Trade-specific rules:</strong> your state licensing board for your trade, or a trade association.</li>
+  </ul>
+  <p>Add every required check to the right list, with the date it is due.</p>
+
+  <h2>Operations and the customers who come back</h2>
+  <p>Regulars notice operations more than anyone. They know when the shelf is empty, when the line is longer, when the place is less clean than last time. A steady checklist is quiet <a href="/customer-retention-strategies/">customer retention</a>: the experience stays the same, so they keep coming. The monthly list ends with a Keep job for that reason.</p>
+
+  <h2>Questions</h2>
+  <dl class="faq">{faq.map((f) => <><dt>{f.q}</dt><dd>{f.a}</dd></>)}</dl>
+
+  <p class="noprint"><button class="btn sec" type="button" onclick="window.print()">Print the checklist</button></p>
+  <Sigue path={path} />
+</Base>

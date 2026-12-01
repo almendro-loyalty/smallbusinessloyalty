@@ -1,0 +1,15 @@
+---
+import { buildMonth } from '../data/month';
+interface Props { m: number; y: number; type: string }
+const { m, y, type } = Astro.props;
+const r = buildMonth(m, y, type);
+const mon = r.month.slice(0, 3);
+---
+<div class="cal">
+  <div class="cal-h"><span>No. {r.no}</span><b>{r.month} {r.year}</b><span>{r.jobs} jobs</span></div>
+  {r.weeks.map((w) => (
+    <div class="wk"><b>{w.n}<small>{mon}<br />{w.from}–{w.to}</small></b>
+      <ul>{w.jobs.map((j) => <li><i>{j.lane}</i>{j.text}</li>)}</ul>
+    </div>
+  ))}
+</div>

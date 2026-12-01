@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Sigue from '../components/Sigue.astro';
+import { page, breadcrumbLd, EMAIL } from '../data/site';
+const path = '/about/';
+const p = page(path);
+const crumbs = [{ name: 'Home', path: '/' }, { name: p.crumb, path }];
+---
+<Base path={path} ld={[breadcrumbLd(crumbs)]}>
+  <Migas items={crumbs} />
+  <h1>{p.h1}</h1>
+  <p class="lede">The Shopkeeper's Almanac is a plain guide for small business owners in the U.S.: what to do this month in marketing, bookkeeping and operations, and how to keep the customers you already have.</p>
+  <h2>Who writes it</h2>
+  <p>The almanac is written by our Editorial team. We write for owners of shops, cafés, salons and service businesses who do most of the work themselves and have little time to read.</p>
+  <h2>How we choose each month's jobs</h2>
+  <p>Every job on a <a href="/small-business-marketing-calendar/">month page</a> has to pass three tests: an owner can do it in less than an afternoon, it leaves the business better set up for next month, and it does not depend on facts that change by state or year. When a job does depend on local rules, such as taxes or licenses, we tell you where to check instead of giving a number. Read more in the <a href="/bookkeeping-for-small-business/">bookkeeping guide</a> and the <a href="/small-business-operations-checklist/">operations checklist</a>.</p>
+  <h2>What we recommend, and why</h2>
+  <p>Where a page recommends a product, we say so plainly and explain what it does not do. Our worked example for keeping regulars is a digital loyalty card, explained on the <a href="/customer-retention-strategies/">December page</a>. Links to it are marked as sponsored.</p>
+  <p class="propiedad"></p>
+  <h2>The company</h2>
+  <p>U.S. company.</p>
+  <h2>Contact</h2>
+  <p>Corrections, questions and ideas for a future month: <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+  <Sigue path={path} />
+</Base>

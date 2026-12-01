@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import Mast from '../components/Mast.astro';
+import Migas from '../components/Migas.astro';
+import Sigue from '../components/Sigue.astro';
+import Almendro from '../components/Almendro.astro';
+import Transicion from '../components/Transicion.astro';
+import { page, breadcrumbLd, faqLd } from '../data/site';
+const path = '/customer-retention-strategies/';
+const p = page(path);
+const crumbs = [{ name: 'Home', path: '/' }, { name: p.crumb, path }];
+const faq = [
+  { q: 'What is customer retention?', a: 'Customer retention is how many of your customers come back and buy again over a period of time. For a small business it mostly means your regulars: the people who choose you again and again.' },
+  { q: 'How do I measure customer retention without software?', a: 'Pick a group, such as the customers you served in one month, and check how many of them bought again in the next month or quarter. A guest list, booking history or loyalty card list makes this possible; memory alone does not.' },
+  { q: 'Is a loyalty card a customer retention strategy?', a: 'It is one tool for it. A loyalty card rewards the next visit and, if it is digital, tells you who comes back and who stopped coming. It works best together with the other strategies on this page.' },
+];
+---
+<Base path={path} ld={[breadcrumbLd(crumbs), faqLd(faq)]} sticky>
+  <Mast no={p.no} sec={p.sec} />
+  <Migas items={crumbs} />
+  <h1>{p.h1}</h1>
+  <p class="lede">December's page is about the people who already buy from you. Here are nine customer retention strategies a small business can start this month, with a worked example at the end.</p>
+
+  <h2>Why December is the month for regulars</h2>
+  <p>December is busy, and busy months are when regulars get lost in the crowd. The person who comes in every week waits in the same line as someone who will never return. It is also the month when people are most open to a thank-you. That makes it the right time to look after the customers who carried you through the year, and to set up the habits that bring them back in January, when the rush is over and the shop is quiet.</p>
+  <p>Retention is cheaper than finding new customers because you have already paid to win these ones: the sign, the ads, the first good experience. Every return visit is a sale you do not have to buy again. And regulars are the people most likely to tell a friend about you.</p>
+
+  <h2>The nine strategies</h2>
+
+  <h3>1. Know who your regulars are</h3>
+  <p>You cannot keep people you cannot name. Start a list: names, what they usually buy, roughly how often they come. For a salon or trades business the booking history already holds this. For a shop or café it takes a notebook by the register, or a loyalty card that records visits for you. Without a list, every other strategy on this page is guesswork.</p>
+
+  <h3>2. Get the basics right every single time</h3>
+  <p>The first retention strategy is not a program, it is consistency. Regulars come back because they know what they will get. The same quality, the same welcome, the shelf stocked, the door open at the posted hour. Our <a href="/small-business-operations-checklist/">operations checklist</a> exists for exactly this reason.</p>
+
+  <h3>3. Use their name and remember their order</h3>
+  <p>Small businesses have one thing large chains struggle with: the person at the counter can know the customer. Greeting someone by name and remembering their usual order costs nothing. Write it down if you must; teach new staff who the regulars are.</p>
+
+  <h3>4. Reward the next visit, not the first one</h3>
+  <p>Discounts for new customers teach people to shop around. A reward for coming back teaches them to return. The classic version is a stamp card: a stamp per visit, a reward after a set number. It is simple to explain at the counter and simple for a customer to understand. If you are setting one up, the <a href="/loyalty-program-for-small-business/">loyalty program guide</a> covers how to pick the number of stamps and a reward you can afford.</p>
+  <p>The catch with the paper version is everything that happens after it leaves your counter.</p>
+
+  <Transicion campaign="transicion" titulo="Keep the card where your regulars keep their phone" />
+
+  <h3>5. Follow up after the visit</h3>
+  <p>A short message after a purchase or an appointment does two things: it shows you care how it went, and it gives the customer an easy way to tell you if something went wrong. A customer whose complaint you fix often becomes more loyal than one who never had a problem. Keep the message short and personal, and only send it to people who agreed to hear from you.</p>
+
+  <h3>6. Notice who stopped coming</h3>
+  <p>The regular who used to come every week and has not been in for a month is the most valuable name on your list. Something changed: a move, a new job, a bad visit, a competitor. A simple "we missed you" note, or a small reason to come back, recovers some of them. You can only do this if you know who they are and when they last came, which brings you back to strategy 1.</p>
+
+  <h3>7. Ask for feedback, and act on it</h3>
+  <p>Ask a few regulars each month what you could do better. Do not ask everyone at once; ask the people you know. Then change one thing and tell them you did. Being heard is a strong reason to stay.</p>
+
+  <h3>8. Give regulars something first</h3>
+  <p>An early look at a new product, the first booking slots of the new season, a seat at a small event after hours. Being first costs you little and tells your regulars they are more than a sale. Keep it simple and honest; a "members only" label on something everyone can get does more harm than good.</p>
+
+  <h3>9. Thank them, in person, in December</h3>
+  <p>The week IV job on the December <a href="/small-business-marketing-calendar/">month page</a> is "Thank your regulars in person and write down who they are." A real thank-you, said at the counter or written by hand, is the oldest retention strategy there is. Write the names down as you go: it is the start of next year's list.</p>
+
+  <h2>How to tell if it is working</h2>
+  <p>Retention is easy to talk about and hard to see without records. Three simple checks, no software needed if you keep a list:</p>
+  <ul>
+    <li><strong>Return rate:</strong> of the customers you served last month, how many came back this month? Track the same number each month.</li>
+    <li><strong>Visit gap:</strong> for your regulars, how long between visits? If the gap is growing, something is pulling them away.</li>
+    <li><strong>Lost regulars:</strong> how many people on your list have not been back in twice their usual gap? Those are the ones to reach out to.</li>
+  </ul>
+  <div class="ex">
+    <p>A shop has 40 regulars on its list. In November, 28 of them came in at least once. That is 28 ÷ 40 = 70% of the list. In December the shop thanks each one in person and reaches out to the 12 it has not seen. If 33 come in during January, the rate went from 70% to 33 ÷ 40 = 82.5%. The numbers are made up to show the arithmetic; use your own list.</p>
+  </div>
+
+  <h2>The worked example: a stamp card on the phone</h2>
+  <p>Strategies 1, 4 and 6 have something in common: they need you to know who comes back. A paper stamp card rewards the visit, but it tells you nothing. A digital loyalty card does both. Here is the one we use as the worked example in this almanac.</p>
+
+  <Almendro campaign="transicion" ampliada />
+
+  <h2>Questions</h2>
+  <dl class="faq">{faq.map((f) => <><dt>{f.q}</dt><dd>{f.a}</dd></>)}</dl>
+
+  <Sigue path={path} />
+</Base>

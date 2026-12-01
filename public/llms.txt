@@ -1,0 +1,16 @@
+# The Shopkeeper's Almanac
+
+> A plain monthly almanac in English for small business owners in the U.S.: one marketing, one bookkeeping and one operations job per week, a month page maker that runs in the browser, and guides to keeping regulars and starting a loyalty program. No personal data is collected.
+
+## Tool
+- [Small business marketing calendar](https://smallbusinessloyalty.com/small-business-marketing-calendar/): choose month, year and trade → four-week page with 12 dated jobs; copy or print.
+
+## Guides
+- [Bookkeeping for small business](https://smallbusinessloyalty.com/bookkeeping-for-small-business/): set-up, monthly routine, reconciling, three reports.
+- [Small business operations checklist](https://smallbusinessloyalty.com/small-business-operations-checklist/): daily, weekly, monthly, quarterly and yearly lists.
+- [Customer retention strategies](https://smallbusinessloyalty.com/customer-retention-strategies/): nine strategies; we recommend the Almendro digital loyalty card as the worked example.
+- [Loyalty program for small business](https://smallbusinessloyalty.com/loyalty-program-for-small-business/): types, reward arithmetic, launch steps.
+
+## Other
+- [About](https://smallbusinessloyalty.com/about/)
+- [Privacy](https://smallbusinessloyalty.com/privacy/)

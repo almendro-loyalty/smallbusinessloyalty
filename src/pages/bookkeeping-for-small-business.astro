@@ -1,0 +1,109 @@
+---
+import Base from '../layouts/Base.astro';
+import Mast from '../components/Mast.astro';
+import Migas from '../components/Migas.astro';
+import Sigue from '../components/Sigue.astro';
+import { page, breadcrumbLd, faqLd, howToLd } from '../data/site';
+const path = '/bookkeeping-for-small-business/';
+const p = page(path);
+const crumbs = [{ name: 'Home', path: '/' }, { name: p.crumb, path }];
+const steps = [
+  { name: 'Record every sale and every expense', text: 'Enter each sale and each expense in one place, with the date, the amount, who it was with and a category. Do it weekly at least, daily if you can.' },
+  { name: 'Keep the receipt or invoice behind each entry', text: 'Photograph paper receipts and file them by month. Every line in your books should point to a document.' },
+  { name: 'Reconcile with the bank and card statements', text: 'Once a month, tick every line of each statement against your books. Find and fix anything missing, doubled or wrong.' },
+  { name: 'Chase what you are owed and pay what you owe', text: 'List unpaid customer invoices and unpaid bills. Send reminders, pay what is due and note the dates.' },
+  { name: 'Read three reports', text: 'Look at profit and loss, the balance of cash in and out, and what is owed to you and by you. Compare with last month.' },
+  { name: 'Set money aside for taxes', text: 'Move an amount agreed with your accountant into a separate account so tax payments never come out of the money you run on.' },
+];
+const faq = [
+  { q: 'Do I need bookkeeping software?', a: 'Not to start. A simple spreadsheet with date, description, amount, category and a link to the receipt is enough for many small businesses. Move to software when the spreadsheet takes longer than an hour a week or when your accountant asks for it.' },
+  { q: 'What is the difference between bookkeeping and accounting?', a: 'Bookkeeping is recording and organizing every transaction. Accounting uses those records to prepare reports, tax returns and advice. Good bookkeeping makes accounting cheaper and faster.' },
+  { q: 'How long should I keep receipts and records?', a: 'It depends on the kind of record and on federal and state rules. Ask your accountant, or read the record-keeping guidance published by the IRS and by your state tax agency, and keep everything until you know.' },
+  { q: 'Cash basis or accrual basis?', a: 'Cash basis records money when it moves; accrual records income when you earn it and expenses when you owe them. Many small businesses start on cash basis, but which one you may or should use is a question for your accountant.' },
+];
+---
+<Base path={path} ld={[breadcrumbLd(crumbs), howToLd('Monthly bookkeeping routine for a small business', steps), faqLd(faq)]}>
+  <Mast no={p.no} sec={p.sec} />
+  <Migas items={crumbs} />
+  <h1>{p.h1}</h1>
+  <p class="lede">Bookkeeping for a small business is not a year-end panic. It is a short routine you repeat every month: write it down, match it to the bank, read what it says. Here is that routine, plainly.</p>
+
+  <h2>What bookkeeping is, and what it is for</h2>
+  <p>Bookkeeping is the record of every dollar that comes into your business and every dollar that goes out, organized so you can find it again. That is all. It is not tax planning, it is not investment advice, and it does not require a degree. It does require doing it on a schedule.</p>
+  <p>Good books do three jobs for you:</p>
+  <ul>
+    <li><strong>They tell you if you are making money.</strong> Sales can feel strong while the business loses money on every sale. Only the books show it.</li>
+    <li><strong>They make taxes cheaper and calmer.</strong> An accountant who receives clean, reconciled books spends less time on your file, and you spend less time hunting for receipts.</li>
+    <li><strong>They protect you.</strong> If a lender, a landlord, a partner or a tax agency ever asks how the business is doing, you can show them.</li>
+  </ul>
+
+  <h2>Before you start: three set-up jobs</h2>
+  <h3>1. Separate the money</h3>
+  <p>Open a bank account used only by the business and, if you use a card for business costs, a card used only by the business. Mixing personal and business money is the single most common reason small business books become a mess. If you pay yourself, move the money from the business account to your personal account as a clear, recorded transfer.</p>
+  <h3>2. Choose where the books live</h3>
+  <p>A spreadsheet or bookkeeping software, it does not matter at the start, as long as there is one place. The minimum columns are: date, description, who it was with, amount in, amount out, category and a link to the receipt. If you use software, connect it to the business bank account so transactions come in on their own, but still review each one.</p>
+  <h3>3. Write your list of categories</h3>
+  <p>Categories (accountants call the full list a <em>chart of accounts</em>) group your money so the reports mean something. Keep the list short. A typical small shop might start with:</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Money in</th><th>Money out</th></tr></thead>
+    <tbody>
+      <tr><td>Sales of products</td><td>Stock and materials you resell or use</td></tr>
+      <tr><td>Sales of services</td><td>Rent and utilities</td></tr>
+      <tr><td>Other income</td><td>Payroll and contractors</td></tr>
+      <tr><td></td><td>Card and bank fees</td></tr>
+      <tr><td></td><td>Marketing</td></tr>
+      <tr><td></td><td>Equipment, repairs and supplies</td></tr>
+      <tr><td></td><td>Insurance, licenses and professional fees</td></tr>
+    </tbody>
+  </table></div>
+  <p>Ask your accountant to look over the list once. Matching your categories to the lines of the tax forms they use saves time every year after.</p>
+
+  <h2>The monthly routine, step by step</h2>
+  <ol class="pasos">{steps.map((s) => <li><b>{s.name}.</b> {s.text}</li>)}</ol>
+  <p>The <a href="/small-business-marketing-calendar/">month page</a> spreads these across the four weeks: reconcile in week I, file receipts in week II, collect and pay in week III, and read the reports and set money aside in week IV.</p>
+
+  <h3>Recording: the habit that makes everything else easy</h3>
+  <p>The routine only works if the recording happens. Pick a fixed time: Monday morning before opening, or the last twenty minutes of Friday. Enter the week's sales totals from your register or payment system, and each expense with its receipt. If a receipt is missing, write a note now, while you still remember what it was.</p>
+  <h3>Reconciling: where mistakes get caught</h3>
+  <p>Reconciling means putting your books next to the bank statement and checking that every line matches. Start with the opening balance; it should equal last month's closing balance. Then tick each transaction on the statement against your records. What you will usually find:</p>
+  <ul>
+    <li>A fee you did not record (card processing, bank charges).</li>
+    <li>A payment recorded twice, or recorded with the wrong amount.</li>
+    <li>A deposit that is really a transfer from your personal account, not a sale.</li>
+    <li>A charge you do not recognize, which you should question with the bank right away.</li>
+  </ul>
+  <p>When everything is ticked, your books and the bank agree on the closing balance. Write the date you reconciled at the top of the month. Do the same for every business card.</p>
+  <h3>Collecting and paying</h3>
+  <p>If you send invoices, keep a short list of who owes you, how much and since when. A polite reminder at the due date and another a week later collects most late payments. On the other side, list the bills you owe and their due dates, so you pay on time without paying early from money you need this week.</p>
+
+  <h2>The three reports worth reading every month</h2>
+  <ul>
+    <li><strong>Profit and loss</strong> (also called income statement): income minus expenses for the month. Read the bottom line, then look for the category that grew the most.</li>
+    <li><strong>Cash flow</strong>: money in and money out of the bank, including things that are not expenses, like paying back a loan or buying equipment. A business can show a profit and still run short of cash.</li>
+    <li><strong>What you are owed and what you owe</strong>: unpaid customer invoices and unpaid bills. These tell you what next month's cash will look like.</li>
+  </ul>
+  <div class="ex">
+    <p>A shop's month, in your currency: sales of 10,000; stock bought 4,000; rent and utilities 2,500; payroll 2,000; fees and other costs 700. Profit is 10,000 − 4,000 − 2,500 − 2,000 − 700 = 800. If the shop also paid 1,000 toward a loan that month, the bank balance went down by 200 even though the month showed a profit. These numbers are made up to show the arithmetic.</p>
+  </div>
+  <p>Compare each month with the one before and with the same month last year once you have a year of books. The questions to ask are simple: did sales go up or down, which cost grew, and is the cash in the bank enough for the next month's bills?</p>
+
+  <h2>Taxes: what bookkeeping does and doesn't do</h2>
+  <p>Your books are the raw material for your tax return, but the rules on what to pay, how and when depend on your business structure, your state and what you sell. This almanac does not give tax advice. What good bookkeeping lets you do is ask the right questions:</p>
+  <ul>
+    <li>Ask your accountant how much to set aside each month and move that amount to a separate savings account.</li>
+    <li>If you collect sales tax, ask your state's tax agency or your accountant how and when to file, and record sales tax collected separately from your own income.</li>
+    <li>If you have employees, ask about payroll taxes and filings before the first paycheck, not after.</li>
+  </ul>
+  <p>The IRS and each state tax agency publish plain-language guides for small businesses on their websites. When in doubt, check there or ask a professional.</p>
+
+  <h2>When to hire help</h2>
+  <p>Many owners keep their own books for years. Consider a bookkeeper when the monthly routine takes more than a few hours, when you fall more than a month behind, or when you add payroll, sales in several states or inventory that is hard to count. A bookkeeper keeps the records; an accountant (often a CPA) prepares returns and advises. Many small businesses use both, a few hours a month each.</p>
+
+  <h2>Bookkeeping and your regulars</h2>
+  <p>Your books can also tell you something about loyalty. Look at your sales in a slow month: much of what kept the doors open came from people who buy from you again and again. That is why the almanac puts a Keep job next to the books every month, and why the page on <a href="/customer-retention-strategies/">keeping your regulars</a> is worth a read once your numbers are in order.</p>
+
+  <h2>Questions</h2>
+  <dl class="faq">{faq.map((f) => <><dt>{f.q}</dt><dd>{f.a}</dd></>)}</dl>
+
+  <Sigue path={path} />
+</Base>

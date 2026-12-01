@@ -1,0 +1,6 @@
+---
+// Firma: masthead numbering «Vol. 1 · No. 12 · December»
+interface Props { no: string; sec: string }
+const { no, sec } = Astro.props;
+---
+<p class="mast"><span>Vol. 1</span><span>No. {no}</span><span>{sec}</span></p>

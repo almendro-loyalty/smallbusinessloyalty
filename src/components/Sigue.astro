@@ -1,0 +1,10 @@
+---
+import { DEPTS } from '../data/site';
+interface Props { path: string }
+const { path } = Astro.props;
+const items = DEPTS.filter((x) => x.href !== path);
+---
+<nav class="sigue" aria-label="Keep reading">
+  <h2>More from this volume</h2>
+  <ul>{items.map((x) => <li><a href={x.href}><small>{x.k}</small>{x.t}</a></li>)}</ul>
+</nav>

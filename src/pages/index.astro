@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import Mast from '../components/Mast.astro';
+import Cal from '../components/Cal.astro';
+import Almendro from '../components/Almendro.astro';
+import { DEPTS, page } from '../data/site';
+const p = page('/');
+---
+<Base path="/" sticky>
+  <Mast no="12" sec="December" />
+  <section class="hero">
+    <div class="hero-box">
+      <h1>{p.h1}</h1>
+      <p class="lede">Every month a small business owes three kinds of work: getting customers in, keeping the books straight and keeping the place running. Here is one job of each, every week, plainly said.</p>
+      <a class="btn" href="/customer-retention-strategies/">Read December →</a>
+    </div>
+  </section>
+
+  <h2>This month's page</h2>
+  <p>This is the December page for a shop. Four weeks, three jobs a week. None of them takes a whole day, and each one leaves you better set up for January.</p>
+  <Cal m={11} y={2026} type="retail" />
+  <p><a href="/small-business-marketing-calendar/">Make the month page for your own trade and month →</a></p>
+
+  <h2>What's in this volume</h2>
+  <ul class="depts">
+    {DEPTS.map((d) => <li><span class="kick">{d.k}</span><a href={d.href}>{d.t}</a><p>{d.d}</p></li>)}
+  </ul>
+
+  <h2>Small business loyalty, the almanac way</h2>
+  <p>Small business loyalty is not a points scheme or a slogan. It is the plain fact that a few people choose you again and again: the neighbor who buys bread on Saturdays, the client who books the same chair every few weeks, the contractor who always calls you first. Those regulars pay your rent in the slow months.</p>
+  <p>An almanac is a good way to think about them because loyalty is seasonal work. You plant in one month and harvest in another. A thank-you in December, a review request in March and a quick note to someone you have not seen since summer all add up, but only if they are on the calendar. Left to memory, they slide.</p>
+  <p>That is why every month page in this almanac ends with a <strong>Keep</strong> job in week IV. It sits next to the bookkeeping and the stock count on purpose: keeping customers is ordinary work, not a special project.</p>
+
+  <h2>How to use the almanac</h2>
+  <ol class="pasos">
+    <li><b>Print the month page</b> on the first day of the month and pin it where you see it every day.</li>
+    <li><b>Do one lane a day</b> early in the week: marketing on Monday, books on Tuesday, operations on Wednesday. Adjust to your own slow days.</li>
+    <li><b>Read the department page</b> when a job is new to you. Each one explains the why and the how, with an example you can copy.</li>
+  </ol>
+
+  <Almendro campaign="home" />
+</Base>

@@ -1,0 +1,88 @@
+---
+import Base from '../layouts/Base.astro';
+import Mast from '../components/Mast.astro';
+import Migas from '../components/Migas.astro';
+import Sigue from '../components/Sigue.astro';
+import { page, breadcrumbLd, faqLd, howToLd } from '../data/site';
+const path = '/loyalty-program-for-small-business/';
+const p = page(path);
+const crumbs = [{ name: 'Home', path: '/' }, { name: p.crumb, path }];
+const steps = [
+  { name: 'Decide what you want regulars to do more of', text: 'Come more often, try a second product, visit on slow days. Write one goal down.' },
+  { name: 'Pick the type of program', text: 'For most small businesses a visit-based stamp card is the simplest. Points, tiers and paid memberships fit special cases.' },
+  { name: 'Set the reward and the number of visits', text: 'Choose a reward people want and work out what it costs you, not what you charge for it. Then pick how many visits earn it.' },
+  { name: 'Write the rules in one sentence', text: 'For example: one stamp per visit, the tenth visit earns a free item. If it needs a paragraph, it is too complicated.' },
+  { name: 'Launch it at the counter', text: 'Train staff to offer it at every checkout for the first weeks. Put a sign or QR code where people pay or wait.' },
+  { name: 'Check the results after a few months', text: 'Count how many people joined, how many came back and how many earned the reward. Adjust one thing at a time.' },
+];
+const faq = [
+  { q: 'What is the best loyalty program for a small business?', a: 'The one your customers understand in one sentence and your staff can run without thinking. For most small shops, cafés, salons and service businesses that is a stamp card based on visits.' },
+  { q: 'Should the reward be a discount or a free item?', a: 'A free item or service is usually clearer and feels more generous, and it costs you your cost, not your price. A discount works too, but small percentages are easy to ignore.' },
+  { q: 'Do I need an app for a loyalty program?', a: 'No. Asking customers to download an app is a big ask for a small business. A paper card or a digital card that lives in the phone wallet avoids it.' },
+  { q: 'Is a loyalty program worth it for a very small business?', a: 'If you have customers who could come more often, usually yes, as long as the reward fits your margins. Run the arithmetic on this page with your own numbers before you start.' },
+];
+---
+<Base path={path} ld={[breadcrumbLd(crumbs), howToLd('How to start a loyalty program for a small business', steps), faqLd(faq)]}>
+  <Mast no={p.no} sec={p.sec} />
+  <Migas items={crumbs} />
+  <h1>{p.h1}</h1>
+  <p class="lede">A loyalty program for a small business does not need software, a budget or a marketing team. It needs a clear reason to come back, a reward you can afford and a way to keep track. Here is how to set one up.</p>
+
+  <h2>What a loyalty program is for</h2>
+  <p>A loyalty program gives customers a reason to choose you again instead of the place next door. For a small business it is less about collecting data and more about building a habit: the second visit, then the third, until coming to you is simply what they do. Done well, it also gives you a list of your regulars, which is the foundation of every other <a href="/customer-retention-strategies/">customer retention strategy</a>.</p>
+  <p>Before you start, write down the one thing you want your customers to do more of. Visit more often? Come on slow days? Try a second service? The goal decides the design.</p>
+
+  <h2>The five common types</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Type</th><th>How it works</th><th>Fits best</th><th>Watch out for</th></tr></thead>
+    <tbody>
+      <tr><td>Stamp card (punch card)</td><td>One stamp per visit or purchase; a reward after a set number.</td><td>Frequent, similar purchases: coffee, lunch, haircuts, car washes.</td><td>Paper cards get lost and tell you nothing about who comes back.</td></tr>
+      <tr><td>Points</td><td>Points per dollar spent, swapped for rewards.</td><td>Businesses where purchase amounts vary a lot.</td><td>Harder to explain at the counter and harder to track by hand.</td></tr>
+      <tr><td>Tiers</td><td>Customers move up levels as they spend more, with better perks.</td><td>Businesses with a few very frequent customers.</td><td>Complex to run; people dislike being moved down.</td></tr>
+      <tr><td>Paid membership</td><td>A monthly or yearly fee for ongoing benefits.</td><td>Businesses with regular, predictable use.</td><td>Needs real value every month, or people cancel.</td></tr>
+      <tr><td>Perks for regulars</td><td>No formal rules: early access, small extras, a thank-you.</td><td>Very small businesses where the owner knows everyone.</td><td>Depends on memory; hard to keep fair as you grow.</td></tr>
+    </tbody>
+  </table></div>
+  <p>For most small businesses the stamp card wins because it is the easiest to understand: one visit, one stamp, a reward at the end. Customers see their progress, staff can explain it in one sentence, and you can work out the cost on a napkin.</p>
+
+  <h2>How to start, step by step</h2>
+  <ol class="pasos">{steps.map((s) => <li><b>{s.name}.</b> {s.text}</li>)}</ol>
+
+  <h2>Setting a reward you can afford</h2>
+  <p>The most common mistake is pricing the reward at what you charge instead of what it costs you. A free coffee does not cost you the menu price; it costs you the beans, the milk, the cup and a minute of work. Work it out:</p>
+  <ol>
+    <li>Write down the cost of the reward to you (materials, product, time).</li>
+    <li>Write down your profit on an ordinary visit (price minus cost).</li>
+    <li>Pick a number of visits where the reward is a small share of the profit those visits bring.</li>
+  </ol>
+  <div class="ex">
+    <p>A sandwich shop in your currency: a sandwich sells for 10 and costs 4 to make, so each visit leaves 6. A card of 10 stamps with a free sandwich as the reward: 10 visits leave 60, and the reward costs 4. That is 4 ÷ 60, about 7% of what those visits earned. If the card turns a monthly visitor into a weekly one, the extra visits pay for the reward many times over. These figures are made up; use your own costs.</p>
+  </div>
+  <p>Then ask the question the arithmetic cannot answer: would your customers actually want this reward? Something they already buy is the safest choice. A reward they would never choose is no reason to come back.</p>
+
+  <h3>How many stamps?</h3>
+  <p>Fewer stamps feel reachable; more stamps cost you less per visit. Think about how often a typical regular comes in. If they visit weekly, a card they can finish in two or three months keeps them motivated. If they visit every six weeks, like a haircut, a card of five or six visits is more realistic than ten. Starting a new card with one stamp already filled in can make people feel they are already on their way.</p>
+
+  <h2>Launching it at the counter</h2>
+  <p>A loyalty program lives or dies at the counter. Customers will not look for it; staff have to offer it.</p>
+  <ul>
+    <li><strong>Offer it at every checkout</strong> for the first weeks, with the same short sentence.</li>
+    <li><strong>Put a sign where people pay or wait</strong>: the reward, the number of visits, how to join.</li>
+    <li><strong>Make joining take seconds.</strong> If it needs a form, an account and a password, most people will say no.</li>
+    <li><strong>Tell your regulars first.</strong> They are the ones who will fill a card fastest, and they will tell others.</li>
+  </ul>
+
+  <h2>Paper or digital?</h2>
+  <p>A paper stamp card is cheap and familiar. It is also easy to lose, easy to damage and easy to copy, and it leaves you with no record of who came back. A digital card fixes those problems: it stays on the customer's phone, you stamp it from yours, and you can see who has not come back in a while. If you go digital, choose a card that saves to the phone's wallet; asking customers to download an app for one shop is usually a dealbreaker. The <a href="/customer-retention-strategies/">December page</a> walks through a digital card as a worked example.</p>
+
+  <h2>Checking if it works</h2>
+  <p>Give the program a few months, then count three things: how many customers joined, how many came back at least once after joining, and how many earned a reward. If many join but few come back, the reward may be too far away. If almost everyone earns it quickly, you may be giving away more than you need to. Change one thing at a time and give each change a month. Put the check on your <a href="/small-business-marketing-calendar/">month page</a> so it actually happens.</p>
+
+  <h2>Rules to write down</h2>
+  <p>Keep the fine print short, but decide it before you launch so staff answer the same way every time: Does a stamp count per visit or per purchase over a set amount? Do cards expire? Can two people share one card? What happens if a customer loses a paper card? Write the answers on one page by the register.</p>
+
+  <h2>Questions</h2>
+  <dl class="faq">{faq.map((f) => <><dt>{f.q}</dt><dd>{f.a}</dd></>)}</dl>
+
+  <Sigue path={path} />
+</Base>

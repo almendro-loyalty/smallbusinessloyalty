@@ -1,0 +1,82 @@
+[
+ {
+  "path": "/",
+  "og": "home",
+  "title": "Small Business Loyalty: Monthly Almanac of Tips",
+  "h1": "The small business almanac: one month, three jobs, done",
+  "description": "A plain monthly almanac for small business owners: one marketing, bookkeeping and operations job a week, plus ways to keep your regulars.",
+  "crumb": "Home",
+  "sec": "Every month",
+  "no": "12"
+ },
+ {
+  "path": "/small-business-marketing-calendar/",
+  "og": "small-business-marketing-calendar",
+  "title": "Small Business Marketing Calendar: Free Month Planner",
+  "h1": "Your month page: a small business marketing calendar",
+  "description": "Pick a month and your kind of business. Get a four-week page with one marketing, one bookkeeping and one operations job per week, with dates. Print it.",
+  "crumb": "Marketing calendar",
+  "no": "1",
+  "sec": "The month page"
+ },
+ {
+  "path": "/bookkeeping-for-small-business/",
+  "og": "bookkeeping-for-small-business",
+  "title": "Bookkeeping for Small Business: A Plain Monthly Routine",
+  "h1": "Bookkeeping for small business, one month at a time",
+  "description": "A plain bookkeeping routine for small business owners: what to record, how to reconcile, which reports to read each month and when to call an accountant.",
+  "crumb": "Bookkeeping",
+  "no": "2",
+  "sec": "The ledger"
+ },
+ {
+  "path": "/small-business-operations-checklist/",
+  "og": "small-business-operations-checklist",
+  "title": "Small Business Operations Checklist: Daily to Yearly",
+  "h1": "The small business operations checklist, by the calendar",
+  "description": "A small business operations checklist sorted the way an almanac is: what to do every day, every week, every month, every quarter and once a year.",
+  "crumb": "Operations checklist",
+  "no": "3",
+  "sec": "The workshop"
+ },
+ {
+  "path": "/customer-retention-strategies/",
+  "og": "customer-retention-strategies",
+  "title": "Customer Retention Strategies for Small Shops",
+  "h1": "Keep your regulars: nine customer retention strategies",
+  "description": "Nine customer retention strategies a small business can run this month: know your regulars, reward the visit, follow up and see who stopped coming.",
+  "crumb": "Keep your regulars",
+  "no": "12",
+  "sec": "December"
+ },
+ {
+  "path": "/loyalty-program-for-small-business/",
+  "og": "loyalty-program-for-small-business",
+  "title": "Loyalty Program for Small Business: How to Set One Up",
+  "h1": "How to start a loyalty program for a small business",
+  "description": "How to start a loyalty program for a small business: pick a type, set a reward you can afford, launch it at the counter and check if it works.",
+  "crumb": "Loyalty program",
+  "no": "4",
+  "sec": "The counter"
+ },
+ {
+  "path": "/about/",
+  "og": "about",
+  "title": "About The Shopkeeper's Almanac",
+  "h1": "About the almanac",
+  "description": "Who writes The Shopkeeper's Almanac, how we pick each month's jobs and how to reach the editorial team.",
+  "crumb": "About",
+  "sec": "Every month",
+  "no": "12"
+ },
+ {
+  "path": "/privacy/",
+  "og": "privacy",
+  "title": "Privacy Policy · The Shopkeeper's Almanac",
+  "h1": "Privacy policy",
+  "description": "What The Shopkeeper's Almanac collects (nothing about you), how the month page tool works in your browser and how to contact us.",
+  "crumb": "Privacy",
+  "sec": "Every month",
+  "no": "12"
+ }
+]
