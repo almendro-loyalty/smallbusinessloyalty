@@ -7,6 +7,6 @@ const { titulo, id = 'transicion', oculto = false } = Astro.props;
   <slot name="dato" />
   <h2 id={`${id}-h`}>{titulo}</h2>
   <p class="trans-t">Your month is on paper, and so is your loyalty card, which walks out in a coat pocket and is never seen again. Move it to Almendro and you can send a notification when a regular skips a week.</p>
-  <a class="btn grande" href={almendroUrl('transicion', Astro.url.pathname)} rel="sponsored noopener">Create your digital card · 7 days free →</a>
+  <a class="btn grande" href={almendroUrl('transicion', Astro.url.pathname)} rel="sponsored noopener">Try it free for 7 days →</a>
   <p class="nota">Less than $1 a day. No credit card.</p>
 </section>
