@@ -11,15 +11,18 @@ const p = page('/');
   <section class="hero">
     <div class="hero-box">
       <h1>{p.h1}</h1>
-      <p class="lede">Every month a small business owes three kinds of work: getting customers in, keeping the books straight and keeping the place running. Here is one job of each, every week, plainly said.</p>
-      <a class="btn" href="/customer-retention-strategies/">Read December →</a>
+      <p class="frase">Three jobs a week to keep your shop running, month by month.</p>
+      <a class="btn btn-heroe" href="#this-month">Open this month's page</a>
     </div>
   </section>
 
-  <h2>This month's page</h2>
-  <p>This is the December page for a shop. Four weeks, three jobs a week. None of them takes a whole day, and each one leaves you better set up for January.</p>
+  <h2 id="this-month">This month's page</h2>
+  <p class="pasos-l"><span><b>1</b> Pick the month ·</span> <span><b>2</b> Pick your trade ·</span> <span><b>3</b> Print the page</span></p>
   <Cal m={11} y={2026} type="retail" />
+  <p>This is the December page for a shop. Four weeks, three jobs a week. None of them takes a whole day, and each one leaves you better set up for January.</p>
+  <p class="lede">Every month a small business owes three kinds of work: getting customers in, keeping the books straight and keeping the place running. Here is one job of each, every week, plainly said.</p>
   <p><a href="/small-business-marketing-calendar/">Make the month page for your own trade and month →</a></p>
+  <p><a href="/customer-retention-strategies/">Read December →</a></p>
 
   <h2>What's in this volume</h2>
   <ul class="depts">
@@ -38,5 +41,5 @@ const p = page('/');
     <li><b>Read the department page</b> when a job is new to you. Each one explains the why and the how, with an example you can copy.</li>
   </ol>
 
-  <Almendro campaign="home" />
+  <Almendro />
 </Base>

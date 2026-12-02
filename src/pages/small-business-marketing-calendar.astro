@@ -16,12 +16,13 @@ const faq = [
   { q: 'Does the tool save my data?', a: 'No. The page is built in your browser from the month, year and trade you choose. Nothing is sent or stored.' },
 ];
 ---
-<Base path={path} ld={[breadcrumbLd(crumbs), faqLd(faq)]}>
+<Base path={path} ld={[breadcrumbLd(crumbs), faqLd(faq)]} sticky>
   <Mast no={p.no} sec={p.sec} />
   <Migas items={crumbs} />
   <h1>{p.h1}</h1>
   <p class="lede">Choose the month and your trade. You get four weeks with one marketing, one bookkeeping and one operations job each, with the dates written in. Print it and pin it by the register.</p>
 
+  <p class="pasos-l"><span><b>1</b> Pick the month ·</span> <span><b>2</b> Pick your trade ·</span> <span><b>3</b> Print the page</span></p>
   <form class="tool" id="mp-form" aria-label="Month page maker">
     <fieldset>
       <div><label for="mp-m">Month</label>
@@ -40,7 +41,7 @@ const faq = [
     <button class="btn sec" type="button" id="mp-print">Print this page</button>
   </div>
 
-  <Transicion campaign="small-business-marketing-calendar" titulo="Week IV is the Keep week: make it count" id="mp-trans" oculto>
+  <Transicion titulo="Week IV is the Keep week: make it count" id="mp-trans" oculto>
     <p slot="dato" class="facts" id="mp-dato"></p>
   </Transicion>
 
@@ -109,6 +110,7 @@ const faq = [
     $('mp-acts').hidden = false;
     $('mp-dato').innerHTML = `Your week IV runs ${mon} 22–${r.dim}. Its Keep job is "Thank your regulars in person and write down who they are." A paper list works for a while, but a loyalty card that lives on their phone keeps that list for you.`;
     $('mp-trans').hidden = false;
+    document.dispatchEvent(new CustomEvent('alm:resultado'));
     $('mp-out').scrollIntoView({ block: 'start' });
   });
   $('mp-copy').addEventListener('click', async () => {

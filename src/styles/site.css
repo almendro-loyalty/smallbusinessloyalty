@@ -38,6 +38,12 @@ main{max-width:760px;margin:0 auto;padding:10px 20px 40px}
 .hero-box{background:var(--c1);border:2px solid var(--c2);padding:18px 20px 20px;max-width:640px;margin:0 auto;text-align:center}
 .hero-box h1{margin:.1em 0 .3em}
 .hero-box p{margin:0 0 .6em}
+.hero .frase{font-size:20px;font-style:italic;line-height:1.4}
+.pasos-l{font-size:16px;line-height:1.5;margin:0 0 .4em}
+.pasos-l span{white-space:nowrap}
+.pasos-l b{display:inline-block;min-width:22px;text-align:center;background:var(--c4);color:var(--c1);font-family:var(--fd);font-weight:400;margin-right:3px;padding:0 3px}
+#this-month{scroll-margin-top:10px}
+#this-month+.pasos-l+.cal{margin-top:.4em}
 /* month calendar card */
 .cal{border:2px solid var(--c2);background:var(--c1);margin:1em 0}
 .cal-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:6px 12px;border-bottom:2px solid var(--c2);font-size:14px;letter-spacing:.14em;text-transform:uppercase}
@@ -121,6 +127,15 @@ th{background:var(--c4);color:var(--c1);font-weight:700}
 }
 @media (max-width:480px){
  body{font-size:18px}
+ .top nav{font-size:13px;letter-spacing:.06em;padding:2px 6px 6px}
+ .top nav a{padding:6px 6px}
+ .brand{margin:8px auto 2px}
+ .hero{padding:12px 20px}
+ .hero-box{padding:12px 14px 14px}
+ .hero-box h1{font-size:27px}
+ .hero .frase{font-size:18px;line-height:1.35}
+ #this-month{margin-top:.9em}
+ .pasos-l{font-size:14.5px}
  .tool fieldset{grid-template-columns:1fr}
  .mast{font-size:11px;letter-spacing:.1em}
  .wk>b{width:42px}
@@ -131,3 +146,8 @@ th{background:var(--c4);color:var(--c1);font-weight:700}
  .cal{border-color:#000}
 }
 @media (prefers-reduced-motion:no-preference){.btn{transition:transform .15s}.btn:active{transform:translateY(1px)}}
+
+/* T5 · D2: the bar hides on load and shows on the first result or at 50 % scroll */
+.has-sticky .sticky{transform:translateY(110%);opacity:0;visibility:hidden;transition:transform .25s ease,opacity .25s ease,visibility 0s linear .25s}
+.has-sticky .sticky.on{transform:none;opacity:1;visibility:visible;transition:transform .25s ease,opacity .25s ease}
+@media (prefers-reduced-motion:reduce){.has-sticky .sticky,.has-sticky .sticky.on{transition:none!important}}
