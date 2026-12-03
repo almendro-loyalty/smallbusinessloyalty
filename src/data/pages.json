@@ -60,6 +60,26 @@
   "sec": "The counter"
  },
  {
+  "path": "/small-business-ideas/",
+  "og": "home",
+  "title": "Small Business Ideas: 12 by Trade, With Start-Up Costs",
+  "h1": "Small business ideas you can start from one counter",
+  "description": "Small business ideas sorted by trade, each with a start-up cost sheet you fill in, plus the first month's three jobs from the almanac.",
+  "crumb": "Small business ideas",
+  "no": "5",
+  "sec": "Before you open"
+ },
+ {
+  "path": "/how-to-get-more-customers/",
+  "og": "home",
+  "title": "How to Get More Customers: 12 Months, 12 Jobs",
+  "h1": "How to get more customers, one month at a time",
+  "description": "How to get more customers without a big budget: one job for each month of the almanac, from getting found to turning first visits into repeat customers.",
+  "crumb": "More customers",
+  "no": "6",
+  "sec": "The year page"
+ },
+ {
   "path": "/about/",
   "og": "about",
   "title": "About The Shopkeeper's Almanac",

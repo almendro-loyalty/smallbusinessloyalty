@@ -1,0 +1,135 @@
+---
+import Base from '../layouts/Base.astro';
+import Mast from '../components/Mast.astro';
+import Migas from '../components/Migas.astro';
+import Sigue from '../components/Sigue.astro';
+import Transicion from '../components/Transicion.astro';
+import { page, breadcrumbLd, faqLd } from '../data/site';
+import { IDEAS, TRADES, HOURS, ROWS, EXAMPLE, sheetTotal } from '../data/ideas';
+const path = '/small-business-ideas/';
+const p = page(path);
+const crumbs = [{ name: 'Home', path: '/' }, { name: p.crumb, path }];
+const exTotal = sheetTotal(ROWS.map((r) => EXAMPLE[r.k]));
+const faq = [
+  { q: 'Where do the amounts on the cost sheet come from?', a: 'From you. The sheet only lists the rows; prices for equipment, permits and rent change by city, state and year. Get two quotes for each row and write the higher one. The home bakery numbers are made up to show the arithmetic.' },
+  { q: 'Does the tool save my answers?', a: 'No. The list is sorted in your browser from the trade, hours and home answers you pick, and the sheets add up on the page. Nothing is sent or stored.' },
+  { q: 'Which licenses do I need?', a: 'It depends on your trade, your city and your state. Ask your city or county clerk, your state licensing board and, for food, your local health department. Write what they tell you in the permits row.' },
+];
+---
+<Base path={path} ld={[breadcrumbLd(crumbs), faqLd(faq)]} sticky>
+  <Mast no={p.no} sec={p.sec} />
+  <Migas items={crumbs} />
+  <h1>{p.h1}</h1>
+  <p class="lede">These small business ideas are sorted by trade, and each one comes with a start-up cost sheet you fill in with your own quotes. Answer three questions and the ideas that fit your week move to the top.</p>
+
+  <p class="pasos-l"><span><b>1</b> Pick your trade ·</span> <span><b>2</b> Say how many hours ·</span> <span><b>3</b> Fill in the cost sheet</span></p>
+  <form class="tool" id="si-form" aria-label="Small business idea finder">
+    <fieldset>
+      <div><label for="si-t">Trade</label>
+        <select id="si-t"><option value="any">Any trade</option>{Object.entries(TRADES).map(([k, v]) => <option value={k}>{v}</option>)}</select></div>
+      <div><label for="si-h">Hours a week</label>
+        <select id="si-h">{Object.entries(HOURS).map(([k, v]) => <option value={k} selected={k === 'part'}>{v}</option>)}</select></div>
+      <div class="full"><label for="si-o">Do you want to work from home?</label>
+        <select id="si-o"><option value="yes">Yes, from home or going to the client</option><option value="no">No, I can rent a place</option></select></div>
+    </fieldset>
+    <div class="acts"><button class="btn" type="submit">Sort the 12 ideas →</button></div>
+  </form>
+  <p class="facts" id="si-facts" aria-live="polite"></p>
+
+  <div id="si-list">
+    {IDEAS.map((it) => (
+      <div class="box" id={`idea-${it.id}`} data-id={it.id}>
+        <h3>{it.name} <small class="si-fit"></small></h3>
+        <p><span class="kick">{TRADES[it.trade]} · {HOURS[it.hours]}{it.home ? ' · From home' : ''}</span><br />{it.line}</p>
+        <details open={it.id === 'home-bakery'}>
+          <summary>Start-up cost sheet{it.id === 'home-bakery' ? ' (example filled in)' : ''}</summary>
+          <div class="tbl"><table>
+            <thead><tr><th>Row</th><th>What goes in it</th><th>Amount, in your currency</th></tr></thead>
+            <tbody>
+              {ROWS.map((r) => (
+                <tr><td>{r.t}</td><td>{it.hints[r.k]}</td><td><input class="si-n" type="text" inputmode="decimal" aria-label={`${it.name}: ${r.t}`} value={it.id === 'home-bakery' ? String(EXAMPLE[r.k]) : ''} placeholder="0" /></td></tr>
+              ))}
+              <tr><th colspan="2">Total to start</th><th class="si-tot">{it.id === 'home-bakery' ? exTotal.toLocaleString('en-US') : '0'}</th></tr>
+            </tbody>
+          </table></div>
+          {it.id === 'home-bakery' && <p class="nota">Example: these numbers are made up to show the arithmetic. They are not prices; replace them with your own quotes.</p>}
+        </details>
+      </div>
+    ))}
+  </div>
+  <div class="out-acts"><button class="btn sec" type="button" id="si-print">Print the list</button></div>
+
+  <Transicion titulo="Your idea needs regulars from week one" id="si-trans" oculto>
+    <p slot="dato" class="facts" id="si-dato"></p>
+  </Transicion>
+
+  <h2>What small business can I start with little money?</h2>
+  <p>The cheapest small business ideas share three traits: no rent, little stock and a skill you already have. That is why services top the list. Dog walking, house cleaning and small repairs need tools you may own already, and the customer's home is your workplace. A home bakery or an online vintage shop sits close behind, because you can buy stock in small batches and sell it before you buy more.</p>
+  <p>Little money is not no money. Even the lightest idea needs insurance, a license and something to sell with. Fill in the sheet before you decide, not after.</p>
+
+  <h2>Small business ideas from home</h2>
+  <p>Seven of the twelve ideas can run from home or from the client's door. Working from home keeps the premises row near zero, but it moves other questions up the list: does your lease or homeowners' association allow a business, does your city ask for a home occupation permit, and do the food rules where you live let you sell what you bake? Ask before you spend. The answers go in the permits row.</p>
+
+  <h2>Small business ideas by trade: food, beauty, retail and services</h2>
+  <p>The finder groups the ideas the same way the almanac's month page does, so each one already has a page of jobs waiting:</p>
+  <ul>
+    <li><strong>Food:</strong> home bakery, coffee cart, weekly meal prep. Food carries the most rules, so the permits row matters most here.</li>
+    <li><strong>Beauty:</strong> mobile nail tech, hair braiding studio, booth-rent barber. Most beauty work needs a state license; check yours before you buy tools.</li>
+    <li><strong>Retail:</strong> online vintage shop, market stall, plant pop-up shop. Retail lives on stock, so the first inventory row is usually the biggest.</li>
+    <li><strong>Services:</strong> dog walking and pet sitting, house cleaning, small repairs. Services sell your time, so the hours answer matters more than the money one.</li>
+  </ul>
+
+  <h2>How much does it cost to start a small business?</h2>
+  <p>It costs whatever your four rows add up to, and nobody can tell you that number from a distance. Prices change by city, by year and by supplier. The sheet keeps the question small: equipment and tools, permits and insurance, first inventory, and premises. Ask two suppliers for each row and write the higher quote.</p>
+  <div class="ex">
+    <p>The home bakery sheet, in your currency: equipment 600, permits 150, first inventory 250, premises 0. Total to start: 600 + 150 + 250 + 0 = {exTotal.toLocaleString('en-US')}. These numbers are made up to show the arithmetic; your quotes will differ.</p>
+  </div>
+  <p>Then add one more line on a separate piece of paper: the money you live on while sales grow. The sheet counts what it takes to open the door, not what it takes to keep it open.</p>
+
+  <h2>How to pick the right idea for you</h2>
+  <ol class="pasos">
+    <li><b>Start with your week.</b> An idea that needs forty hours will not fit next to a full-time job. Be honest in the hours answer.</li>
+    <li><b>Start with a skill you have.</b> Customers forgive a small menu; they do not forgive a bad haircut.</li>
+    <li><b>Find ten buyers before you buy stock.</b> If you cannot name ten people who would pay, test the idea at a market or with friends first.</li>
+    <li><b>Pick the idea with the smaller total</b> when two ideas tie. You can always grow into the bigger one.</li>
+  </ol>
+
+  <h2>Your first month: the almanac's three jobs</h2>
+  <p>Once you pick, give the new business the same three lanes as any shop. Make a <a href="/small-business-marketing-calendar/">small business marketing calendar</a> for your trade and your first month, so the opening posts and the first review requests have dates. Set up the money side before the first sale with the <a href="/bookkeeping-for-small-business/">bookkeeping routine for small business</a>: a separate account, a short list of categories, receipts from day one. And print the <a href="/small-business-operations-checklist/">small business operations checklist</a> so opening, stock and cleaning happen without you having to remember them.</p>
+  <p>Week IV of that first month is the Keep job: write down who came back twice. Those first regulars are the ones who will tell their friends.</p>
+
+  <h2>Questions</h2>
+  <dl class="faq">{faq.map((f) => <><dt>{f.q}</dt><dd>{f.a}</dd></>)}</dl>
+
+  <Sigue path={path} />
+</Base>
+
+<script>
+  import { IDEAS, TRADES, HOURS, rankIdeas, sheetTotal } from '../data/ideas';
+  const $ = (id: string) => document.getElementById(id)!;
+  const list = $('si-list');
+  const total = (box: Element) => {
+    const vals = [...box.querySelectorAll<HTMLInputElement>('.si-n')].map((i) => i.value);
+    box.querySelector('.si-tot')!.textContent = sheetTotal(vals).toLocaleString('en-US');
+  };
+  list.addEventListener('input', (e) => { const b = (e.target as Element).closest('.box'); if (b) total(b); });
+  ($('si-form') as HTMLFormElement).addEventListener('submit', (e) => {
+    e.preventDefault();
+    const q = { trade: ($('si-t') as HTMLSelectElement).value, hours: ($('si-h') as HTMLSelectElement).value, home: ($('si-o') as HTMLSelectElement).value };
+    const r = rankIdeas(IDEAS, q);
+    let n = 0;
+    for (const x of r) {
+      const box = $(`idea-${x.it.id}`);
+      box.querySelector('.si-fit')!.textContent = x.fits ? '· fits your week' : '';
+      if (x.fits) n++;
+      list.appendChild(box);
+    }
+    const first = r[0].it;
+    $('si-facts').innerHTML = `<b>${n} of 12</b> ideas fit ${q.trade === 'any' ? 'any trade' : TRADES[q.trade].toLowerCase()}, ${HOURS[q.hours].toLowerCase()}${q.home === 'yes' ? ', from home' : ''}. They are at the top; open each cost sheet and fill in your quotes.`;
+    $('si-dato').textContent = `Top of your list: ${first.name.toLowerCase()}. Whatever you open, the first ten customers who come back are the business. A paper card in a coat pocket will not tell you who they are.`;
+    $('si-trans').hidden = false;
+    document.dispatchEvent(new CustomEvent('alm:resultado'));
+    list.scrollIntoView({ block: 'start' });
+  });
+  $('si-print').addEventListener('click', () => window.print());
+</script>

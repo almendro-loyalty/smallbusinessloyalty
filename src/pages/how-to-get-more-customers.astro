@@ -1,0 +1,103 @@
+---
+import Base from '../layouts/Base.astro';
+import Mast from '../components/Mast.astro';
+import Migas from '../components/Migas.astro';
+import Sigue from '../components/Sigue.astro';
+import Transicion from '../components/Transicion.astro';
+import { page, breadcrumbLd, faqLd } from '../data/site';
+import { YEAR } from '../data/year';
+const path = '/how-to-get-more-customers/';
+const p = page(path);
+const crumbs = [{ name: 'Home', path: '/' }, { name: p.crumb, path }];
+const NOW = 11; // the almanac's current issue: No. 12, December. The script opens the reader's own month.
+const faq = [
+  { q: 'Can I start in any month?', a: 'Yes. Start with this month\'s job and go round the year from there. The order matters less than doing one job a month and finishing it.' },
+  { q: 'Do the done boxes save?', a: 'No. They work on this page while it is open, and you can print the list to tick it by hand. Nothing is sent or stored.' },
+  { q: 'Why only one job a month?', a: 'Because the week already has three jobs on the month page. One bigger job a month is a load a small business can finish next to the daily work.' },
+];
+const half = (a: number, b: number) => YEAR.slice(a, b).map((j, k) => ({ j, i: a + k }));
+---
+<Base path={path} ld={[breadcrumbLd(crumbs), faqLd(faq)]} sticky>
+  <Mast no={p.no} sec={p.sec} />
+  <Migas items={crumbs} />
+  <h1>{p.h1}</h1>
+  <p class="lede">How to get more customers, the almanac way: one job a month for twelve months. The first six get you found; the last six bring the same people back. This month's job is open below, filled in.</p>
+  <p class="pasos-l"><span><b>1</b> Open this month ·</span> <span><b>2</b> Do the job ·</span> <span><b>3</b> Tick it done</span></p>
+
+  <h2>How do small businesses get more customers?</h2>
+  <p>Small businesses get more customers in two ways: new people find them, and people who already came come back. Most owners work hard on the first and forget the second. Yet a customer who returns costs you nothing to find again, and a regular is the person most likely to bring a friend.</p>
+  <p>So this page splits the year in two halves. Each month has one job, small enough to finish next to the daily work, with how long it takes and how to tell if it worked.</p>
+
+  <h2>How to get more customers without spending money</h2>
+  <p>Every job on the list costs time, not money. Your free listings, a review request, a clean window, a neighbor business and a list of regulars are all within reach this week. What they need is a date on the calendar. Left to memory, they slide to "someday".</p>
+  <p>The one cost worth planning for is a reward for regulars in August. Pick one you can afford on every card, even in a slow month.</p>
+
+  <h2>January to June: get found</h2>
+  <p>The first half of the year is about strangers. Someone nearby needs what you sell and does not know you exist yet, or found you once and could not tell if you were open. These six jobs fix the places where a stranger looks: maps and listings, reviews, your window, your neighbors, local events and the photos you post.</p>
+  <ol class="pasos gm-list">
+    {half(0, 6).map(({ j, i }) => (
+      <li id={`gm-${i}`}><details open={i === NOW}>
+        <summary><b>{j.m}:</b> {j.job}</summary>
+        <p><b>What to do.</b> {j.what}</p>
+        <p><b>How long.</b> {j.time}</p>
+        <p><b>Did it work?</b> {j.check}</p>
+        <label><input type="checkbox" class="gm-c" data-i={i} /> Done</label>
+      </details></li>
+    ))}
+  </ol>
+
+  <h2>July to December: get them back</h2>
+  <p>The second half turns to the people who already came in once. It runs into the holidays on purpose: November and December are the busiest months for many shops, and the regulars you know by July are the ones you can thank, reward and count by the end of the year.</p>
+  <ol class="pasos gm-list" start="7">
+    {half(6, 12).map(({ j, i }) => (
+      <li id={`gm-${i}`}><details open={i === NOW}>
+        <summary><b>{j.m}:</b> {j.job}</summary>
+        <p><b>What to do.</b> {j.what}</p>
+        <p><b>How long.</b> {j.time}</p>
+        <p><b>Did it work?</b> {j.check}</p>
+        <label><input type="checkbox" class="gm-c" data-i={i} /> Done</label>
+      </details></li>
+    ))}
+  </ol>
+  <p class="facts" id="gm-facts" aria-live="polite">0 of 12 jobs done. Tick each one when it is finished.</p>
+  <div class="out-acts"><button class="btn sec" type="button" id="gm-print">Print the year</button></div>
+
+  <h2>How to get repeat customers</h2>
+  <p>Repeat customers come from three habits: knowing who they are, giving them a reason to return, and noticing when they stop. The July, August and September jobs cover exactly that. If you want more than one job a month on it, the page of <a href="/customer-retention-strategies/">customer retention strategies for small shops</a> has nine, with a worked example.</p>
+  <p>The August job is the one most owners put off, because a loyalty program sounds like a project. It is not. Pick a type, set a reward and print the card; the guide on <a href="/loyalty-program-for-small-business/">how to start a customer loyalty program</a> takes it one job at a time.</p>
+
+  <Transicion titulo="August's job, without the paper" />
+
+  <h2>This month's job</h2>
+  <div class="ex" id="gm-now">
+    <p><b id="gm-now-m">{YEAR[NOW].m}: {YEAR[NOW].job}.</b> <span id="gm-now-w">{YEAR[NOW].what}</span></p>
+    <p><b>How long:</b> <span id="gm-now-t">{YEAR[NOW].time}</span> <b>Did it work?</b> <span id="gm-now-c">{YEAR[NOW].check}</span></p>
+  </div>
+  <p>If you missed a month, do not do two jobs at once to catch up. Skip it, do this month's job, and come back to the skipped one next year. A year with ten finished jobs beats a year with twelve half-done ones.</p>
+  <p>Put the job on this month's page so it gets a week of its own. The <a href="/small-business-marketing-calendar/">small business marketing calendar</a> builds that page for your trade, with the dates written in; write the month's job in the marketing lane of week I and keep the other lanes as they are.</p>
+
+  <h2>Questions</h2>
+  <dl class="faq">{faq.map((f) => <><dt>{f.q}</dt><dd>{f.a}</dd></>)}</dl>
+
+  <Sigue path={path} />
+</Base>
+
+<script>
+  import { YEAR, progress } from '../data/year';
+  const $ = (id: string) => document.getElementById(id)!;
+  const m = new Date().getMonth();
+  document.querySelectorAll<HTMLDetailsElement>('.gm-list details').forEach((d, i) => { d.open = i === m; });
+  const j = YEAR[m];
+  $('gm-now-m').textContent = `${j.m}: ${j.job}.`;
+  $('gm-now-w').textContent = j.what; $('gm-now-t').textContent = j.time; $('gm-now-c').textContent = j.check;
+  const boxes = [...document.querySelectorAll<HTMLInputElement>('.gm-c')];
+  let shown = false;
+  document.addEventListener('change', (e) => {
+    if (!(e.target as Element).classList.contains('gm-c')) return;
+    const r = progress(boxes.map((b) => b.checked), m);
+    const nx = r.next >= 0 ? ` Next: ${YEAR[r.next].m}, ${YEAR[r.next].job.toLowerCase()}.` : ' The year is done.';
+    $('gm-facts').innerHTML = `<b>${r.done} of 12</b> jobs done: ${r.found} to get found, ${r.back} to get them back.${nx}`;
+    if (!shown) { shown = true; document.dispatchEvent(new CustomEvent('alm:resultado')); }
+  });
+  $('gm-print').addEventListener('click', () => { document.querySelectorAll<HTMLDetailsElement>('.gm-list details').forEach((d) => { d.open = true; }); window.print(); });
+</script>
