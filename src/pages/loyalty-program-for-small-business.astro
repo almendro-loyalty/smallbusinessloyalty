@@ -4,6 +4,7 @@ import Mast from '../components/Mast.astro';
 import Migas from '../components/Migas.astro';
 import Sigue from '../components/Sigue.astro';
 import { page, breadcrumbLd, faqLd, howToLd } from '../data/site';
+import BloqueGuia from '../components/BloqueGuia.astro';
 const path = '/loyalty-program-for-small-business/';
 const p = page(path);
 const crumbs = [{ name: 'Home', path: '/' }, { name: p.crumb, path }];
@@ -84,5 +85,6 @@ const faq = [
   <h2>Questions</h2>
   <dl class="faq">{faq.map((f) => <><dt>{f.q}</dt><dd>{f.a}</dd></>)}</dl>
 
+  <BloqueGuia tema="Starting a loyalty program" ruta="/loyalty-program-for-small-business/" />
   <Sigue path={path} />
 </Base>
